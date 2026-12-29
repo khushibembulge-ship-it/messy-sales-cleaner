@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Clean Sales Sheet Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; padding: 0 20px; color: #222; }
+    h1 { color: #1F4E78; }
+    h2 { margin-top: 30px; color: #1F4E78; border-bottom: 2px solid #eee; padding-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    th { background: #1F4E78; color: white; }
+    tr:nth-child(even) { background: #f9f9f9; }
+    .badge { background: #e8f4ea; color: #1b5e20; padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Week 1: Clean a Messy Sales Sheet</h1>
+  <p>Automated cleaning of distributor sales data using Python (<code>pandas</code> &amp; <code>openpyxl</code>). Outputs a 4-tab Excel workbook with <code>VLOOKUP</code> categories, monthly summaries, a complete <code>Fixes_Log</code>, and dropdown Data Validation.</p>
+
+  <h2>Monthly Summary</h2>
+  <table>
+    <tr><th>Month</th><th>Order Count</th><th>Total Units</th><th>Total Sales (₹)</th></tr>
+    <tr><td>2026-01</td><td>4</td><td>11</td><td>₹10,589</td></tr>
+    <tr><td>2026-02</td><td>4</td><td>13</td><td>₹9,187</td></tr>
+    <tr><td>2026-03</td><td>4</td><td>16</td><td>₹12,084</td></tr>
+    <tr><th>Grand Total</th><th>12</th><th>40</th><th>₹31,860</th></tr>
+  </table>
+
+  <h2>Key Fixes Made</h2>
+  <ul>
+    <li>Removed <strong>2 duplicate rows</strong> (<code>ORD-103</code>, <code>ORD-110</code>).</li>
+    <li>Fixed product typo: <code>Mechanical Keybord</code> → <code>Mechanical Keyboard</code>.</li>
+    <li>Standardized casing &amp; extra spaces on product and city names.</li>
+    <li>Standardized mixed date formats (<code>2026/01/12</code>, <code>02-14-2026</code>) to <code>YYYY-MM-DD</code>.</li>
+    <li>Filled blank Quantity (<code>ORD-105</code> → <code>1</code>, flagged) and blank City (<code>ORD-108</code> → <code>Unknown</code>).</li>
+  </ul>
+
+  <h2>Excel Data Validation Rules</h2>
+  <p><span class="badge">Product_Name</span> Dropdown linked to <code>Product_Master</code></p>
+  <p><span class="badge">City</span> Dropdown list (Bengaluru, Mysuru, Hubballi, Bidar, Unknown)</p>
+  <p><span class="badge">Quantity</span> Whole number ≥ 1 (no blanks allowed)</p>
+</body>
+</html>
