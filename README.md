@@ -29,3 +29,4 @@ Applied directly to `Cleaned_Sales` (`rows 2–100`) to prevent future errors:
 - **Product_Name:** Dropdown strictly linked to `Product_Master!$A$2:$A$7`.
 - **City:** Dropdown list (`Bengaluru, Mysuru, Hubballi, Bidar, Unknown`).
 - **Quantity:** Whole number rule (`>= 1`, blanks disallowed).
+- **Live Report:** https://khushibembulge-ship-it.github.io/messy-sales-cleaner/
